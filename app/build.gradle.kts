@@ -36,12 +36,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    buildFeatures {
-        compose = true
-    }
 }
 
 dependencies {
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
 
@@ -50,11 +48,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.livedata.ktx)
     implementation(libs.androidx.fragment.ktx)
 
-    // --- Room Database (SQLite) ---
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    implementation(libs.androidx.room.paging)
-    ksp(libs.androidx.room.compiler)
+
+    implementation(libs.androidx.room.runtime.v285)
+    implementation(libs.androidx.room.ktx.v285)
+    implementation(libs.androidx.room.paging.v285)
+    ksp(libs.androidx.room.compiler.v285)
 
     // --- Networking: Retrofit + Gson ---
     implementation(libs.retrofit2.retrofit)
