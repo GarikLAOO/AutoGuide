@@ -8,7 +8,6 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    // Заміни <ТВОЄ_ІМЯ> на свій GitHub username
     const val BASE_URL = "https://raw.githubusercontent.com/GarikLAOO/AutoGuide/main/"
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
