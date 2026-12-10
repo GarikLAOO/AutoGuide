@@ -3,10 +3,9 @@ package com.autoguide.app.data.local.dao
 import androidx.lifecycle.LiveData
 import androidx.paging.PagingSource
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import com.autoguide.app.data.local.entity.BrandEntity
 import com.autoguide.app.data.local.entity.CarEntity
 import com.autoguide.app.data.local.entity.CarWithBrand
@@ -14,10 +13,10 @@ import com.autoguide.app.data.local.entity.CarWithBrand
 @Dao
 interface CarDao {
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertBrands(brands: List<BrandEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertCars(cars: List<CarEntity>)
 
     @Transaction
