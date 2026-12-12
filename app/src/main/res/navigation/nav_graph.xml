@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/authFragment">
+
+    <fragment
+        android:id="@+id/authFragment"
+        android:name="com.autoguide.app.ui.auth.AuthFragment"
+        android:label="Авторизація">
+        <action
+            android:id="@+id/action_authFragment_to_catalogFragment"
+            app:destination="@id/catalogFragment"
+            app:popUpTo="@id/authFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/catalogFragment"
+        android:name="com.autoguide.app.ui.catalog.CatalogFragment"
+        android:label="Каталог авто">
+        <action
+            android:id="@+id/action_catalogFragment_to_carDetailFragment"
+            app:destination="@id/carDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/carDetailFragment"
+        android:name="com.autoguide.app.ui.detail.CarDetailFragment"
+        android:label="Деталі автомобіля">
+        <argument
+            android:name="carId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_carDetailFragment_to_authFragment"
+            app:destination="@id/authFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/garageFragment"
+        android:name="com.autoguide.app.ui.garage.GarageFragment"
+        android:label="Мій гараж">
+        <action
+            android:id="@+id/action_garageFragment_to_carDetailFragment"
+            app:destination="@id/carDetailFragment" />
+        <action
+            android:id="@+id/action_garageFragment_to_authFragment"
+            app:destination="@id/authFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

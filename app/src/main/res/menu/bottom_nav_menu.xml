@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/catalogFragment"
+        android:icon="@drawable/ic_catalog"
+        android:title="Каталог" />
+
+    <item
+        android:id="@+id/garageFragment"
+        android:icon="@drawable/ic_garage"
+        android:title="Мій гараж" />
+
+</menu>
