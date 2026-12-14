@@ -1,11 +1,11 @@
 {
   "brands": [
-    { "id": 1, "name": "Toyota", "country": "Японія", "logo_url": "https://loremflickr.com/200/200/toyota,logo?lock=101" },
-    { "id": 2, "name": "BMW", "country": "Німеччина", "logo_url": "https://loremflickr.com/200/200/bmw,logo?lock=102" },
-    { "id": 3, "name": "Volkswagen", "country": "Німеччина", "logo_url": "https://loremflickr.com/200/200/volkswagen,logo?lock=103" },
-    { "id": 4, "name": "Tesla", "country": "США", "logo_url": "https://loremflickr.com/200/200/tesla,logo?lock=104" },
-    { "id": 5, "name": "Audi", "country": "Німеччина", "logo_url": "https://loremflickr.com/200/200/audi,logo?lock=105" },
-    { "id": 6, "name": "Hyundai", "country": "Південна Корея", "logo_url": "https://loremflickr.com/200/200/hyundai,logo?lock=106" }
+    { "id": 1, "name": "Toyota", "country": "Японія", "logo_url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=200&q=80" },
+    { "id": 2, "name": "BMW", "country": "Німеччина", "logo_url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=200&q=80" },
+    { "id": 3, "name": "Volkswagen", "country": "Німеччина", "logo_url": "https://images.unsplash.com/photo-1510797215324-95aa89f43c33?auto=format&fit=crop&w=200&q=80" },
+    { "id": 4, "name": "Tesla", "country": "США", "logo_url": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=200&q=80" },
+    { "id": 5, "name": "Audi", "country": "Німеччина", "logo_url": "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=200&q=80" },
+    { "id": 6, "name": "Hyundai", "country": "Південна Корея", "logo_url": "https://images.unsplash.com/photo-1681276159290-29989388a728?auto=format&fit=crop&w=200&q=80" }
   ],
   "cars": [
     {
@@ -22,7 +22,7 @@
       "transmission": "e-CVT",
       "drivetrain": "Передній",
       "price_usd": 36500,
-      "image_url": "https://loremflickr.com/800/500/toyota,sedan?lock=1",
+      "image_url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80",
       "description": "Комфортний бізнес-седан із високою надійністю та мінімальною витратою пального в міському циклі.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -40,7 +40,7 @@
       "transmission": "e-CVT",
       "drivetrain": "Повний",
       "price_usd": 39800,
-      "image_url": "https://loremflickr.com/800/500/toyota,suv?lock=2",
+      "image_url": "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=800&q=80",
       "description": "Популярний сімейний кросовер із просторим багажником і повним приводом для будь-яких доріг.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -58,7 +58,7 @@
       "transmission": "Варіатор CVT",
       "drivetrain": "Передній",
       "price_usd": 24500,
-      "image_url": "https://loremflickr.com/800/500/sedan,car?lock=3",
+      "image_url": "https://images.unsplash.com/photo-1563720223486-3296af5b6e8a?auto=format&fit=crop&w=800&q=80",
       "description": "Практичний міський автомобіль із доступним обслуговуванням і перевіреним атмосферним двигуном.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -76,7 +76,7 @@
       "transmission": "8-ст. АКПП Steptronic",
       "drivetrain": "Повний",
       "price_usd": 52000,
-      "image_url": "https://loremflickr.com/800/500/bmw,sedan?lock=4",
+      "image_url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80",
       "description": "Динамічний преміальний седан із точним керуванням і збалансованим шасі.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -94,7 +94,7 @@
       "transmission": "8-ст. АКПП Steptronic",
       "drivetrain": "Повний",
       "price_usd": 79000,
-      "image_url": "https://loremflickr.com/800/500/bmw,suv?lock=5",
+      "image_url": "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=800&q=80",
       "description": "Флагманський дизельний кросовер із великим запасом ходу та високим рівнем комфорту.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -112,7 +112,7 @@
       "transmission": "7-ст. DSG",
       "drivetrain": "Передній",
       "price_usd": 29500,
-      "image_url": "https://loremflickr.com/800/500/volkswagen,hatchback?lock=6",
+      "image_url": "https://images.unsplash.com/photo-1510797215324-95aa89f43c33?auto=format&fit=crop&w=800&q=80",
       "description": "Еталонний європейський хетчбек C-класу з цифровою панеллю та економічним турбодвигуном.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -130,7 +130,7 @@
       "transmission": "7-ст. DSG",
       "drivetrain": "Передній",
       "price_usd": 35900,
-      "image_url": "https://loremflickr.com/800/500/volkswagen,wagon?lock=7",
+      "image_url": "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=800&q=80",
       "description": "Просторий дизельний універсал для далеких подорожей із низькою витратою пального на трасі.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -148,7 +148,7 @@
       "transmission": "7-ст. DSG",
       "drivetrain": "Повний",
       "price_usd": 41200,
-      "image_url": "https://loremflickr.com/800/500/volkswagen,suv?lock=8",
+      "image_url": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
       "description": "Універсальний кросовер із чіткою ергономікою салону та повним приводом 4Motion.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -166,7 +166,7 @@
       "transmission": "Редуктор 1-ст.",
       "drivetrain": "Повний",
       "price_usd": 47500,
-      "image_url": "https://loremflickr.com/800/500/tesla,car?lock=9",
+      "image_url": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80",
       "description": "Електроседан із запасом ходу понад 600 км, мінімалістичним інтер'єром і швидкою зарядкою.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -184,7 +184,7 @@
       "transmission": "Редуктор 1-ст.",
       "drivetrain": "Повний",
       "price_usd": 53900,
-      "image_url": "https://loremflickr.com/800/500/tesla,suv?lock=10",
+      "image_url": "https://images.unsplash.com/photo-1585011664466-b7bbe92f34ef?auto=format&fit=crop&w=800&q=80",
       "description": "Електричний кросовер зі спорткарівською динамікою розгону та містким багажником.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -202,7 +202,7 @@
       "transmission": "7-ст. S tronic",
       "drivetrain": "Передній",
       "price_usd": 44800,
-      "image_url": "https://loremflickr.com/800/500/audi,sedan?lock=11",
+      "image_url": "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=800&q=80",
       "description": "Стриманий німецький седан із якісною шумоізоляцією та віртуальною панеллю приладів.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -220,7 +220,7 @@
       "transmission": "7-ст. S tronic",
       "drivetrain": "Повний",
       "price_usd": 58400,
-      "image_url": "https://loremflickr.com/800/500/audi,suv?lock=12",
+      "image_url": "https://images.unsplash.com/photo-1614527255138-018e29ff34ee?auto=format&fit=crop&w=800&q=80",
       "description": "Збалансований преміум-кросовер із фірмовою системою повного приводу quattro.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -238,7 +238,7 @@
       "transmission": "6-ст. АКПП",
       "drivetrain": "Повний",
       "price_usd": 37900,
-      "image_url": "https://loremflickr.com/800/500/hyundai,suv?lock=13",
+      "image_url": "https://images.unsplash.com/photo-1681276159290-29989388a728?auto=format&fit=crop&w=800&q=80",
       "description": "Сучасний гібридний кросовер із виразним дизайном і багатим оснащенням систем допомоги водію.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -256,7 +256,7 @@
       "transmission": "Редуктор 1-ст.",
       "drivetrain": "Задній",
       "price_usd": 46200,
-      "image_url": "https://loremflickr.com/800/500/electric,car?lock=14",
+      "image_url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80",
       "description": "Футуристичний електромобіль на 800-вольтовій платформі з надшвидкою зарядкою 10-80% за 18 хвилин.",
       "safety_rating": "5/5 Euro NCAP"
     },
@@ -274,7 +274,7 @@
       "transmission": "6-ст. АКПП",
       "drivetrain": "Передній",
       "price_usd": 22900,
-      "image_url": "https://loremflickr.com/800/500/hyundai,sedan?lock=15",
+      "image_url": "https://images.unsplash.com/photo-1703794451321-34d1eb831938?auto=format&fit=crop&w=800&q=80",
       "description": "Доступний седан із гострими лініями кузова, класичним автоматом і просторим салоном.",
       "safety_rating": "5/5 NHTSA"
     }

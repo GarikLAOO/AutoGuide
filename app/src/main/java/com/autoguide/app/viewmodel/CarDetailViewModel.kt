@@ -68,4 +68,8 @@ class CarDetailViewModel(
             pricePerUnit = pricePerUnit
         )
     }
+
+    fun clearSessionForAuth() {
+        authRepository.logout()
+    }
 }
