@@ -17,7 +17,7 @@
             android:id="@+id/ivCarPhoto"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:background="#ECEFF1"
+            android:background="?attr/colorSurfaceVariant"
             android:contentDescription="Фото автомобіля"
             android:scaleType="centerCrop" />
 

@@ -196,7 +196,7 @@ private fun CarDetailContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(230.dp)
-                .background(Color(0xFFECEFF1))
+                .background(MaterialTheme.colorScheme.surfaceVariant)
         )
 
         Column(modifier = Modifier.padding(16.dp)) {
@@ -226,7 +226,10 @@ private fun CarDetailContent(
             // Анімована кнопка збереження в гараж
             Button(
                 onClick = onToggleGarage,
-                colors = ButtonDefaults.buttonColors(containerColor = garageButtonColor),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = garageButtonColor,
+                    contentColor = if (isInGarage) Color.White else MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),

@@ -35,8 +35,18 @@ class SessionManager(context: Context) {
 
     fun hasActiveSession(): Boolean = isLoggedIn() || isGuest()
 
+    fun saveThemeMode(mode: Int) {
+        prefs.edit { putInt(KEY_THEME_MODE, mode) }
+    }
+
+    fun getThemeMode(): Int = prefs.getInt(KEY_THEME_MODE, THEME_SYSTEM)
+
     fun clearSession() {
-        prefs.edit { clear() }
+        prefs.edit {
+            remove(KEY_USER_ID)
+                .remove(KEY_USER_NAME)
+                .remove(KEY_IS_GUEST)
+        }
     }
 
     companion object {
@@ -45,5 +55,9 @@ class SessionManager(context: Context) {
         private const val KEY_USER_NAME = "key_user_name"
         private const val KEY_IS_GUEST = "key_is_guest"
         const val NO_USER = -1L
+        private const val KEY_THEME_MODE = "key_theme_mode"
+        const val THEME_SYSTEM = 0
+        const val THEME_LIGHT = 1
+        const val THEME_DARK = 2
     }
 }

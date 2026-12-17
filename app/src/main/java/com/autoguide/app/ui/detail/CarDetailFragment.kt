@@ -12,6 +12,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.autoguide.app.AutoGuideApp
 import com.autoguide.app.R
+import com.autoguide.app.ui.theme.AutoGuideTheme
 import com.autoguide.app.viewmodel.AppViewModelFactory
 import com.autoguide.app.viewmodel.CarDetailViewModel
 
@@ -34,7 +35,7 @@ class CarDetailFragment : Fragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                MaterialTheme {
+                AutoGuideTheme {
                     CarDetailScreen(
                         viewModel = viewModel,
                         onBackClick = { findNavController().navigateUp() },

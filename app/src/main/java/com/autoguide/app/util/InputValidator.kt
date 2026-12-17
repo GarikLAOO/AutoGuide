@@ -35,5 +35,22 @@ object InputValidator {
         return null
     }
 
+    fun validateProfileUpdate(
+        name: String,
+        email: String,
+        newPassword: String
+    ): String? {
+        if (name.trim().length < 2) {
+            return "Ім'я має містити щонайменше 2 символи"
+        }
+        if (!isValidEmail(email)) {
+            return "Введіть коректну адресу електронної пошти"
+        }
+        if (newPassword.isNotEmpty() && newPassword.length < 6) {
+            return "Новий пароль має містити щонайменше 6 символів"
+        }
+        return null
+    }
+
     fun isValidEmail(email: String): Boolean = EMAIL_REGEX.matches(email.trim())
 }

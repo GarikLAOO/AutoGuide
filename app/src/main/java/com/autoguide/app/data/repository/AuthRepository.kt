@@ -67,12 +67,60 @@ class AuthRepository(
         return AuthResult.Success(user)
     }
 
+    suspend fun updateProfile(
+        name: String,
+        email: String,
+        newPassword: String
+    ): AuthResult {
+        val currentUser = getCurrentUser()
+            ?: return AuthResult.Error("Користувача не знайдено. Увійдіть повторно.")
+
+        val validationError = InputValidator.validateProfileUpdate(name, email, newPassword)
+        if (validationError != null) {
+            return AuthResult.Error(validationError)
+        }
+
+        val normalizedEmail = email.trim().lowercase()
+        val existingByEmail = userDao.getUserByEmail(normalizedEmail)
+        if (existingByEmail != null && existingByEmail.id != currentUser.id) {
+            return AuthResult.Error("Цей email вже використовується іншим акаунтом")
+        }
+
+        val updatedPasswordHash = if (newPassword.isNotEmpty()) {
+            PasswordHasher.hash(newPassword)
+        } else {
+            currentUser.passwordHash
+        }
+
+        val updatedUser = currentUser.copy(
+            name = name.trim(),
+            email = normalizedEmail,
+            passwordHash = updatedPasswordHash
+        )
+
+        userDao.updateUser(updatedUser)
+        sessionManager.saveUserSession(updatedUser.id, updatedUser.name)
+        return AuthResult.Success(updatedUser)
+    }
+
     fun continueAsGuest() {
         sessionManager.startGuestSession()
     }
 
     fun logout() {
         sessionManager.clearSession()
+    }
+
+    suspend fun getCurrentUser(): UserEntity? {
+        val userId = sessionManager.getCurrentUserId()
+        if (userId == SessionManager.NO_USER) return null
+        return userDao.getUserById(userId)
+    }
+
+    fun getThemeMode(): Int = sessionManager.getThemeMode()
+
+    fun saveThemeMode(mode: Int) {
+        sessionManager.saveThemeMode(mode)
     }
 
     fun getCurrentUserId(): Long = sessionManager.getCurrentUserId()
