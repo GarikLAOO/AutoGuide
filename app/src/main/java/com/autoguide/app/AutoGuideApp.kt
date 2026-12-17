@@ -7,6 +7,9 @@ import com.autoguide.app.data.remote.RetrofitClient
 import com.autoguide.app.data.repository.AuthRepository
 import com.autoguide.app.data.repository.CarRepository
 import androidx.appcompat.app.AppCompatDelegate
+import com.autoguide.app.data.worker.CatalogSyncScheduler
+import com.autoguide.app.util.NotificationHelper
+
 class AutoGuideApp : Application() {
 
     override fun onCreate() {
@@ -16,6 +19,12 @@ class AutoGuideApp : Application() {
             SessionManager.THEME_DARK -> AppCompatDelegate.MODE_NIGHT_YES
             else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
         }
+        NotificationHelper.createChannel(this)
+        CatalogSyncScheduler.syncSchedule(
+            context = this,
+            notificationsEnabled = sessionManager.isNotificationsEnabled(),
+            wifiOnlyAutoSync = sessionManager.isAutoSyncWifiEnabled()
+        )
         AppCompatDelegate.setDefaultNightMode(nightMode)
     }
 

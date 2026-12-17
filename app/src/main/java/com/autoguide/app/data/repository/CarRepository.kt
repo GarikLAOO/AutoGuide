@@ -77,6 +77,29 @@ class CarRepository(
         }
     }
 
+    /**
+     * Синхронізує каталог із сервером і повертає кількість справді нових моделей,
+     * яких раніше не було в локальній базі Room.
+     */
+    suspend fun syncCatalogAndCountNew(): Result<Int> {
+        return try {
+            val existingIds = carDao.getAllCarIds().toSet()
+            val response = apiService.getCatalog()
+
+            val newCarsCount = if (existingIds.isEmpty()) {
+                0 // Перше наповнення порожньої БД не вважаємо "новинками"
+            } else {
+                response.cars.count { it.id !in existingIds }
+            }
+
+            carDao.insertBrands(response.brands.map { it.toEntity() })
+            carDao.insertCars(response.cars.map { it.toEntity() })
+            Result.success(newCarsCount)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     suspend fun updateGarageNote(itemId: Long, note: String, status: String) {
         garageDao.updateNoteAndStatus(itemId, note.trim(), status)
     }

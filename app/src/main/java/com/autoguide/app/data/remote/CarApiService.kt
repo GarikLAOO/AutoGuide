@@ -4,6 +4,6 @@ import retrofit2.http.GET
 
 interface CarApiService {
 
-    @GET("data/cars_catalog.json")
+    @GET("e1cddaf5993d230c606f")
     suspend fun getCatalog(): CatalogResponseDto
 }

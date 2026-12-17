@@ -44,4 +44,7 @@ interface CarDao {
 
     @Query("SELECT COUNT(*) FROM cars")
     suspend fun getCarsCount(): Int
+
+    @Query("SELECT id FROM cars")
+    suspend fun getAllCarIds(): List<Int>
 }

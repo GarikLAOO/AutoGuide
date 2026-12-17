@@ -1,9 +1,12 @@
 package com.autoguide.app.ui.garage
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -17,6 +20,7 @@ import com.autoguide.app.AutoGuideApp
 import com.autoguide.app.R
 import com.autoguide.app.data.local.SessionManager
 import com.autoguide.app.data.local.entity.GarageCarWithDetails
+import com.autoguide.app.data.worker.CatalogSyncScheduler
 import com.autoguide.app.databinding.DialogEditNoteBinding
 import com.autoguide.app.databinding.FragmentGarageBinding
 import com.autoguide.app.viewmodel.AppViewModelFactory
@@ -28,6 +32,7 @@ import java.util.Date
 import java.util.Locale
 import com.autoguide.app.databinding.DialogEditProfileBinding
 import com.autoguide.app.util.CurrencyFormatter
+import com.autoguide.app.util.NotificationHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -114,14 +119,39 @@ class GarageFragment : Fragment() {
             showEditProfileDialog()
         }
 
+        val notificationsActive = viewModel.isNotificationsEnabled() &&
+                NotificationHelper.hasNotificationPermission(requireContext())
+        binding.switchNotifications.isChecked = notificationsActive
+        binding.switchAutoSync.isChecked = viewModel.isAutoSyncWifiEnabled()
+
         binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
-            val state = if (isChecked) "увімкнено" else "вимкнено"
-            showInfoMessage("Сповіщення $state (макет налаштування)")
+            if (isChecked == viewModel.isNotificationsEnabled()) return@setOnCheckedChangeListener
+
+            if (isChecked) {
+                if (NotificationHelper.hasNotificationPermission(requireContext())) {
+                    viewModel.setNotificationsEnabled(true)
+                    rescheduleBackgroundSync()
+                    showInfoMessage("Сповіщення про нові авто увімкнено")
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    requestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            } else {
+                viewModel.setNotificationsEnabled(false)
+                rescheduleBackgroundSync()
+                showInfoMessage("Сповіщення про нові авто вимкнено")
+            }
         }
 
         binding.switchAutoSync.setOnCheckedChangeListener { _, isChecked ->
-            val state = if (isChecked) "увімкнено" else "вимкнено"
-            showInfoMessage("Автооновлення по Wi-Fi $state")
+            if (isChecked == viewModel.isAutoSyncWifiEnabled()) return@setOnCheckedChangeListener
+            viewModel.setAutoSyncWifiEnabled(isChecked)
+            rescheduleBackgroundSync()
+            val message = if (isChecked) {
+                "Фонове оновлення заплановано лише по Wi-Fi"
+            } else {
+                "Обмеження лише по Wi-Fi вимкнено"
+            }
+            showInfoMessage(message)
         }
 
         binding.btnCurrencySetting.setOnClickListener {
@@ -158,7 +188,15 @@ class GarageFragment : Fragment() {
         }
     }
 
+    private fun rescheduleBackgroundSync() {
+        CatalogSyncScheduler.syncSchedule(
+            context = requireContext(),
+            notificationsEnabled = viewModel.isNotificationsEnabled(),
+            wifiOnlyAutoSync = viewModel.isAutoSyncWifiEnabled()
+        )
+    }
     private fun observeViewModel() {
+
         viewModel.userName.observe(viewLifecycleOwner) { name ->
             val displayName = name.ifBlank { "Гість" }
             binding.tvUserName.text = displayName
@@ -222,6 +260,21 @@ class GarageFragment : Fragment() {
         }
     }
 
+    private val requestNotificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            viewModel.setNotificationsEnabled(true)
+            binding.switchNotifications.isChecked = true
+            rescheduleBackgroundSync()
+            showInfoMessage("Фонову перевірку нових авто зі сповіщеннями увімкнено")
+        } else {
+            viewModel.setNotificationsEnabled(false)
+            binding.switchNotifications.isChecked = false
+            rescheduleBackgroundSync()
+            showInfoMessage("Дозвіл на сповіщення відхилено системою")
+        }
+    }
     private fun showEditProfileDialog() {
         val currentUser = viewModel.currentUser.value ?: return
         val dialogBinding = DialogEditProfileBinding.inflate(layoutInflater)

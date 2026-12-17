@@ -62,6 +62,20 @@ class SessionManager(context: Context) {
         }
     }
 
+    fun setNotificationsEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply()
+    }
+
+    fun isNotificationsEnabled(): Boolean =
+        prefs.getBoolean(KEY_NOTIFICATIONS_ENABLED, false)
+
+    fun setAutoSyncWifiEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_SYNC_WIFI, enabled).apply()
+    }
+
+    fun isAutoSyncWifiEnabled(): Boolean =
+        prefs.getBoolean(KEY_AUTO_SYNC_WIFI, true)
+
     companion object {
         private const val PREFS_NAME = "autoguide_session_prefs"
         private const val KEY_USER_ID = "key_user_id"
@@ -70,6 +84,8 @@ class SessionManager(context: Context) {
         const val NO_USER = -1L
         private const val KEY_CURRENCY_CODE = "key_currency_code"
         private const val KEY_THEME_MODE = "key_theme_mode"
+        private const val KEY_NOTIFICATIONS_ENABLED = "key_notifications_enabled"
+        private const val KEY_AUTO_SYNC_WIFI = "key_auto_sync_wifi"
         const val THEME_SYSTEM = 0
         const val THEME_LIGHT = 1
         const val THEME_DARK = 2

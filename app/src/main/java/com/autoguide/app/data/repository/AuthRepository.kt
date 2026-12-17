@@ -131,6 +131,12 @@ class AuthRepository(
         sessionManager.saveThemeMode(mode)
     }
 
+    fun isNotificationsEnabled(): Boolean = sessionManager.isNotificationsEnabled()
+    fun setNotificationsEnabled(enabled: Boolean) = sessionManager.setNotificationsEnabled(enabled)
+
+    fun isAutoSyncWifiEnabled(): Boolean = sessionManager.isAutoSyncWifiEnabled()
+    fun setAutoSyncWifiEnabled(enabled: Boolean) = sessionManager.setAutoSyncWifiEnabled(enabled)
+
     fun getCurrentUserId(): Long = sessionManager.getCurrentUserId()
     fun getCurrentUserName(): String = sessionManager.getCurrentUserName()
     fun isLoggedIn(): Boolean = sessionManager.isLoggedIn()

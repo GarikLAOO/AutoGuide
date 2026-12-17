@@ -100,6 +100,12 @@ class GarageViewModel(
         }
     }
 
+    fun isNotificationsEnabled(): Boolean = authRepository.isNotificationsEnabled()
+    fun setNotificationsEnabled(enabled: Boolean) = authRepository.setNotificationsEnabled(enabled)
+
+    fun isAutoSyncWifiEnabled(): Boolean = authRepository.isAutoSyncWifiEnabled()
+    fun setAutoSyncWifiEnabled(enabled: Boolean) = authRepository.setAutoSyncWifiEnabled(enabled)
+
     fun clearProfileUpdateMessage() {
         _profileUpdateMessage.value = null
     }
