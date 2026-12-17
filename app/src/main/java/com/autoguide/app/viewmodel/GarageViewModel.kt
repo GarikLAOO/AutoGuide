@@ -32,6 +32,13 @@ class GarageViewModel(
     private val _profileUpdateMessage = MutableLiveData<String?>(null)
     val profileUpdateMessage: LiveData<String?> = _profileUpdateMessage
 
+    val currencyCode: LiveData<String> = authRepository.currencyCode
+
+    fun getCurrencyCode(): String = authRepository.getCurrencyCode()
+
+    fun saveCurrencyCode(code: String) {
+        authRepository.saveCurrencyCode(code)
+    }
     val garageItems: LiveData<List<GarageCarWithDetails>> = currentUserId.switchMap { userId ->
         if (userId != SessionManager.NO_USER) {
             carRepository.observeGarage(userId)

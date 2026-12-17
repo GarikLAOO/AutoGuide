@@ -19,6 +19,8 @@ class CarDetailViewModel(
 
     private val currentCarId = MutableLiveData<Int>()
 
+    val currencyCode: LiveData<String> = authRepository.currencyCode
+
     val car: LiveData<CarWithBrand?> = currentCarId.switchMap { id ->
         carRepository.observeCarById(id)
     }

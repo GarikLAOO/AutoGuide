@@ -1,5 +1,6 @@
 package com.autoguide.app.data.repository
 
+import androidx.lifecycle.LiveData
 import com.autoguide.app.data.local.SessionManager
 import com.autoguide.app.data.local.dao.UserDao
 import com.autoguide.app.data.local.entity.UserEntity
@@ -16,6 +17,13 @@ class AuthRepository(
     private val sessionManager: SessionManager
 ) {
 
+    val currencyCode: LiveData<String> = sessionManager.currencyCode
+
+    fun getCurrencyCode(): String = sessionManager.getCurrencyCode()
+
+    fun saveCurrencyCode(code: String) {
+        sessionManager.saveCurrencyCode(code)
+    }
     suspend fun register(
         name: String,
         email: String,

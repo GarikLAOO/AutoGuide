@@ -3,11 +3,17 @@ package com.autoguide.app.data.local
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import com.autoguide.app.util.CurrencyFormatter
 
 class SessionManager(context: Context) {
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    private val _currencyCode = MutableLiveData(getCurrencyCode())
+    val currencyCode: LiveData<String> = _currencyCode
 
     fun saveUserSession(userId: Long, userName: String) {
         prefs.edit {
@@ -17,6 +23,13 @@ class SessionManager(context: Context) {
         }
     }
 
+    fun saveCurrencyCode(code: String) {
+        prefs.edit { putString(KEY_CURRENCY_CODE, code) }
+        _currencyCode.value = code
+    }
+
+    fun getCurrencyCode(): String =
+        prefs.getString(KEY_CURRENCY_CODE, CurrencyFormatter.USD) ?: CurrencyFormatter.USD
     fun startGuestSession() {
         prefs.edit {
             putLong(KEY_USER_ID, NO_USER)
@@ -55,6 +68,7 @@ class SessionManager(context: Context) {
         private const val KEY_USER_NAME = "key_user_name"
         private const val KEY_IS_GUEST = "key_is_guest"
         const val NO_USER = -1L
+        private const val KEY_CURRENCY_CODE = "key_currency_code"
         private const val KEY_THEME_MODE = "key_theme_mode"
         const val THEME_SYSTEM = 0
         const val THEME_LIGHT = 1

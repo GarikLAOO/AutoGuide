@@ -1,5 +1,6 @@
 package com.autoguide.app.ui.garage
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -9,14 +10,24 @@ import coil.load
 import com.autoguide.app.R
 import com.autoguide.app.data.local.entity.GarageCarWithDetails
 import com.autoguide.app.databinding.ItemGarageCarBinding
-import java.text.NumberFormat
-import java.util.Locale
+import com.autoguide.app.util.CurrencyFormatter
+
 
 class GarageAdapter(
     private val onCarClick: (Int) -> Unit,
     private val onEditNoteClick: (GarageCarWithDetails) -> Unit,
     private val onDeleteClick: (Int) -> Unit
 ) : ListAdapter<GarageCarWithDetails, GarageAdapter.GarageViewHolder>(DIFF_CALLBACK) {
+
+    private var currencyCode: String = CurrencyFormatter.USD
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun updateCurrency(newCode: String) {
+        if (currencyCode != newCode) {
+            currencyCode = newCode
+            notifyDataSetChanged()
+        }
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GarageViewHolder {
         val binding = ItemGarageCarBinding.inflate(
@@ -39,10 +50,10 @@ class GarageAdapter(
             val car = item.carWithBrand.car
             val brand = item.carWithBrand.brand
             val garage = item.garageItem
-            val price = NumberFormat.getNumberInstance(Locale.US).format(car.priceUsd)
+            val price = CurrencyFormatter.formatPrice(car.priceUsd, currencyCode)
 
             binding.tvGarageTitle.text = "${brand.name} ${car.model}"
-            binding.tvGarageSubtitle.text = "${car.year} • ${car.fuelType} • $$price"
+            binding.tvGarageSubtitle.text = "${car.year} • ${car.fuelType} • $price"
             binding.tvGarageStatus.text = garage.status
             binding.tvGarageNote.text = if (garage.note.isBlank()) {
                 "Нотатка не додана"

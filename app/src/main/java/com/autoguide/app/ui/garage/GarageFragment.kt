@@ -8,8 +8,11 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.annotation.ExperimentalCoilApi
+import coil.imageLoader
 import com.autoguide.app.AutoGuideApp
 import com.autoguide.app.R
 import com.autoguide.app.data.local.SessionManager
@@ -24,6 +27,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.autoguide.app.databinding.DialogEditProfileBinding
+import com.autoguide.app.util.CurrencyFormatter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class GarageFragment : Fragment() {
 
@@ -118,11 +125,16 @@ class GarageFragment : Fragment() {
         }
 
         binding.btnCurrencySetting.setOnClickListener {
+            val codes = CurrencyFormatter.supportedCodes
+            val labels = codes.map { CurrencyFormatter.getCurrencyLabel(it) }.toTypedArray()
+            val currentIndex = codes.indexOf(viewModel.getCurrencyCode()).coerceAtLeast(0)
+
             MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Оберіть валюту (макет)")
-                .setSingleChoiceItems(currencies, selectedCurrencyIndex) { dialog, which ->
-                    selectedCurrencyIndex = which
-                    binding.btnCurrencySetting.text = "Валюта відображення: ${currencies[which]}"
+                .setTitle("Оберіть валюту відображення")
+                .setSingleChoiceItems(labels, currentIndex) { dialog, which ->
+                    val chosenCode = codes[which]
+                    viewModel.saveCurrencyCode(chosenCode)
+                    showInfoMessage("Валюту змінено на ${labels[which]}")
                     dialog.dismiss()
                 }
                 .setNegativeButton("Скасувати", null)
@@ -130,7 +142,7 @@ class GarageFragment : Fragment() {
         }
 
         binding.btnClearCache.setOnClickListener {
-            showInfoMessage("Кеш зображень очищено")
+            clearImageCache()
         }
     }
 
@@ -178,6 +190,12 @@ class GarageFragment : Fragment() {
                 showInfoMessage(message)
                 viewModel.clearProfileUpdateMessage()
             }
+        }
+
+        viewModel.currencyCode.observe(viewLifecycleOwner) { code ->
+            adapter.updateCurrency(code)
+            binding.btnCurrencySetting.text =
+                "Валюта відображення: ${CurrencyFormatter.getCurrencyLabel(code)}"
         }
 
         viewModel.isLoggedIn.observe(viewLifecycleOwner) { loggedIn ->
@@ -260,5 +278,26 @@ class GarageFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    @OptIn(ExperimentalCoilApi::class)
+    private fun clearImageCache() {
+        val imageLoader = requireContext().imageLoader
+        viewLifecycleOwner.lifecycleScope.launch {
+            val freedBytes = withContext(Dispatchers.IO) {
+                val diskSize = imageLoader.diskCache?.size ?: 0L
+                imageLoader.diskCache?.clear()
+                diskSize
+            }
+            imageLoader.memoryCache?.clear()
+
+            val freedMb = freedBytes / (1024.0 * 1024.0)
+            val message = if (freedBytes > 0L) {
+                String.format(Locale.US, "Кеш зображень очищено (звільнено %.2f МБ)", freedMb)
+            } else {
+                "Кеш зображень очищено"
+            }
+            showInfoMessage(message)
+        }
     }
 }

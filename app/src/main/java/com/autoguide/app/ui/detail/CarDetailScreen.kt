@@ -70,6 +70,7 @@ import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 import com.autoguide.app.R
+import com.autoguide.app.util.CurrencyFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,6 +81,7 @@ fun CarDetailScreen(
 ) {
     val carWithBrand by viewModel.car.observeAsState()
     val isInGarage by viewModel.isInGarage.observeAsState(false)
+    val currencyCode by viewModel.currencyCode.observeAsState(CurrencyFormatter.USD)
     val authRequired by viewModel.authRequiredEvent.observeAsState(false)
 
     if (authRequired) {
@@ -138,6 +140,7 @@ fun CarDetailScreen(
             CarDetailContent(
                 item = item,
                 isInGarage = isInGarage,
+                currencyCode = currencyCode,
                 onToggleGarage = { viewModel.toggleGarage() },
                 onCalculate = { consumption, distance, price ->
                     viewModel.calculateFuelCost(consumption, distance, price)
@@ -152,14 +155,16 @@ fun CarDetailScreen(
 private fun CarDetailContent(
     item: CarWithBrand,
     isInGarage: Boolean,
+    currencyCode: String,
     onToggleGarage: () -> Unit,
     onCalculate: (Double, Int, Double) -> FuelCostResult,
     modifier: Modifier = Modifier
 ) {
     val car = item.car
     val brand = item.brand
-    val formattedPrice = remember(car.priceUsd) {
-        NumberFormat.getNumberInstance(Locale.US).format(car.priceUsd)
+
+    val formattedPrice = remember(car.priceUsd, currencyCode) {
+        CurrencyFormatter.formatPrice(car.priceUsd, currencyCode)
     }
     val unitLabel = FuelCostCalculator.unitLabelForFuel(car.fuelType)
 
@@ -214,7 +219,7 @@ private fun CarDetailContent(
                     Text(
                         text = "${car.year} •${car.bodyType} • ${brand.country}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant )
                 }
-                    Text( text = "$$formattedPrice",
+                    Text( text = "$formattedPrice",
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold

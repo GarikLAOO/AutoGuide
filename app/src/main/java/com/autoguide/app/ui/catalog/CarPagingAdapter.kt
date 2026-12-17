@@ -1,5 +1,6 @@
 package com.autoguide.app.ui.catalog
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
@@ -9,6 +10,7 @@ import coil.load
 import com.autoguide.app.R
 import com.autoguide.app.data.local.entity.CarWithBrand
 import com.autoguide.app.databinding.ItemCarBinding
+import com.autoguide.app.util.CurrencyFormatter
 import com.autoguide.app.util.FuelCostCalculator
 import java.text.NumberFormat
 import java.util.Locale
@@ -16,6 +18,16 @@ import java.util.Locale
 class CarPagingAdapter(
     private val onCarClick: (Int) -> Unit
 ) : PagingDataAdapter<CarWithBrand, CarPagingAdapter.CarViewHolder>(DIFF_CALLBACK) {
+
+    private var currencyCode: String = CurrencyFormatter.USD
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun updateCurrency(newCode: String) {
+        if (currencyCode != newCode) {
+            currencyCode = newCode
+            notifyDataSetChanged()
+        }
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CarViewHolder {
         val binding = ItemCarBinding.inflate(
@@ -38,11 +50,10 @@ class CarPagingAdapter(
         fun bind(item: CarWithBrand) {
             val car = item.car
             val brand = item.brand
-            val formattedPrice = NumberFormat.getNumberInstance(Locale.US).format(car.priceUsd)
             val unit = FuelCostCalculator.unitLabelForFuel(car.fuelType)
 
             binding.tvBrandModel.text = "${brand.name} ${car.model}"
-            binding.tvPrice.text = "$$formattedPrice"
+            binding.tvPrice.text = CurrencyFormatter.formatPrice(car.priceUsd, currencyCode)
             binding.tvYearBody.text = "${car.year} • ${car.bodyType} • ${brand.country}"
             binding.tvFuelEngine.text = "${car.fuelType} • ${car.horsepower} к.с."
             binding.tvConsumption.text = "${car.consumption} $unit/100 км"

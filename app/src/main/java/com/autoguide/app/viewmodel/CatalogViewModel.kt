@@ -10,6 +10,7 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.autoguide.app.data.local.entity.CarWithBrand
 import com.autoguide.app.data.remote.RetrofitClient
+import com.autoguide.app.data.repository.AuthRepository
 import com.autoguide.app.data.repository.CarRepository
 import kotlinx.coroutines.launch
 
@@ -19,8 +20,11 @@ data class CatalogFilter(
 )
 
 class CatalogViewModel(
-    private val carRepository: CarRepository
+    private val carRepository: CarRepository,
+    private val authRepository: AuthRepository
 ) : ViewModel() {
+
+    val currencyCode: LiveData<String> = authRepository.currencyCode
 
     private val searchQuery = MutableLiveData("")
     private val selectedFuel = MutableLiveData("")

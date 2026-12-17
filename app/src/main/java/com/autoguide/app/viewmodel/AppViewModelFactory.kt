@@ -15,7 +15,7 @@ class AppViewModelFactory(
                 AuthViewModel(app.authRepository) as T
 
             modelClass.isAssignableFrom(CatalogViewModel::class.java) ->
-                CatalogViewModel(app.carRepository) as T
+                CatalogViewModel(app.carRepository, app.authRepository) as T
 
             modelClass.isAssignableFrom(CarDetailViewModel::class.java) ->
                 CarDetailViewModel(app.carRepository, app.authRepository) as T

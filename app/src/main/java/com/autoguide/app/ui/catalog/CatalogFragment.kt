@@ -117,6 +117,10 @@ class CatalogFragment : Fragment() {
             binding.swipeRefresh.isVisible = !emptyOffline
         }
 
+        viewModel.currencyCode.observe(viewLifecycleOwner) { code ->
+            adapter.updateCurrency(code)
+        }
+
         viewModel.errorMessage.observe(viewLifecycleOwner) { message ->
             if (!message.isNullOrBlank()) {
                 Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
